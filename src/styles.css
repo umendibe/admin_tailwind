@@ -1,0 +1,3473 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap")
+layer(base);
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "swiper/css/bundle";
+@import "flatpickr/dist/flatpickr.css";
+@import "fullcalendar/skeleton.css";
+@import "fullcalendar/themes/classic/theme.css";
+@import "fullcalendar/themes/classic/palette.css";
+@import "jsvectormap/dist/jsvectormap.css";
+@import "fullcalendar/skeleton.css";
+@import "fullcalendar/themes/classic/theme.css";
+@import "fullcalendar/themes/classic/palette.css";
+@import "@angular/cdk/overlay-prebuilt.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-*: initial;
+  --font-outfit: Outfit, sans-serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-2xsm: 375px;
+  --breakpoint-xsm: 425px;
+  --breakpoint-3xl: 2000px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --text-heading-one: 64px;
+  --text-heading-one--line-height: 80px;
+  --text-heading-two: 56px;
+  --text-heading-two--line-height: 72px;
+  --text-heading-three: 48px;
+  --text-heading-three--line-height: 60px;
+  --text-heading-four: 40px;
+  --text-heading-four--line-height: 48px;
+  --text-heading-five: 32px;
+  --text-heading-five--line-height: 40px;
+  --text-heading-six: 24px;
+  --text-heading-six--line-height: 32px;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 30px;
+  --text-title-sm: 18px;
+  --text-title-sm--line-height: 28px;
+
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #101828;
+
+  --color-brand-25: #f2f7ff;
+  --color-brand-50: #ecf3ff;
+  --color-brand-100: #dde9ff;
+  --color-brand-200: #c2d6ff;
+  --color-brand-300: #9cb9ff;
+  --color-brand-400: #7592ff;
+  --color-brand-500: #465fff;
+  --color-brand-600: #3641f5;
+  --color-brand-700: #2a31d8;
+  --color-brand-800: #252dae;
+  --color-brand-900: #262e89;
+  --color-brand-950: #161950;
+
+  --color-blue-light-25: #f5fbff;
+  --color-blue-light-50: #f0f9ff;
+  --color-blue-light-100: #e0f2fe;
+  --color-blue-light-200: #b9e6fe;
+  --color-blue-light-300: #7cd4fd;
+  --color-blue-light-400: #36bffa;
+  --color-blue-light-500: #0ba5ec;
+  --color-blue-light-600: #0086c9;
+  --color-blue-light-700: #026aa2;
+  --color-blue-light-800: #065986;
+  --color-blue-light-900: #0b4a6f;
+  --color-blue-light-950: #062c41;
+
+  --color-gray-25: #fcfcfd;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f2f4f7;
+  --color-gray-200: #e4e7ec;
+  --color-gray-300: #d0d5dd;
+  --color-gray-400: #98a2b3;
+  --color-gray-500: #667085;
+  --color-gray-600: #475467;
+  --color-gray-700: #344054;
+  --color-gray-800: #1d2939;
+  --color-gray-900: #101828;
+  --color-gray-950: #0c111d;
+  --color-gray-dark: #1a2231;
+
+  --color-orange-25: #fffaf5;
+  --color-orange-50: #fff6ed;
+  --color-orange-100: #ffead5;
+  --color-orange-200: #fddcab;
+  --color-orange-300: #feb273;
+  --color-orange-400: #fd853a;
+  --color-orange-500: #fb6514;
+  --color-orange-600: #ec4a0a;
+  --color-orange-700: #c4320a;
+  --color-orange-800: #9c2a10;
+  --color-orange-900: #7e2410;
+  --color-orange-950: #511c10;
+
+  --color-success-25: #f6fef9;
+  --color-success-50: #ecfdf3;
+  --color-success-100: #d1fadf;
+  --color-success-200: #a6f4c5;
+  --color-success-300: #6ce9a6;
+  --color-success-400: #32d583;
+  --color-success-500: #12b76a;
+  --color-success-600: #039855;
+  --color-success-700: #027a48;
+  --color-success-800: #05603a;
+  --color-success-900: #054f31;
+  --color-success-950: #053321;
+
+  --color-error-25: #fffbfa;
+  --color-error-50: #fef3f2;
+  --color-error-100: #fee4e2;
+  --color-error-200: #fecdca;
+  --color-error-300: #fda29b;
+  --color-error-400: #f97066;
+  --color-error-500: #f04438;
+  --color-error-600: #d92d20;
+  --color-error-700: #b42318;
+  --color-error-800: #912018;
+  --color-error-900: #7a271a;
+  --color-error-950: #55160c;
+
+  --color-warning-25: #fffcf5;
+  --color-warning-50: #fffaeb;
+  --color-warning-100: #fef0c7;
+  --color-warning-200: #fedf89;
+  --color-warning-300: #fec84b;
+  --color-warning-400: #fdb022;
+  --color-warning-500: #f79009;
+  --color-warning-600: #dc6803;
+  --color-warning-700: #b54708;
+  --color-warning-800: #93370d;
+  --color-warning-900: #7a2e0e;
+  --color-warning-950: #4e1d09;
+
+  --color-theme-pink-500: #ee46bc;
+
+  --color-theme-purple-500: #7a5af8;
+
+  --shadow-theme-md: 0px 4px 8px -2px rgba(16, 24, 40, 0.1),
+    0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-theme-lg: 0px 12px 16px -4px rgba(16, 24, 40, 0.08),
+    0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-theme-sm: 0px 1px 3px 0px rgba(16, 24, 40, 0.1),
+    0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+  --shadow-theme-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  --shadow-theme-xl: 0px 20px 24px -4px rgba(16, 24, 40, 0.08),
+    0px 8px 8px -4px rgba(16, 24, 40, 0.03);
+  --shadow-datepicker: -5px 0 0 #262d3c, 5px 0 0 #262d3c;
+  --shadow-focus-ring: 0px 0px 0px 4px rgba(70, 95, 255, 0.12);
+  --shadow-slider-navigation: 0px 1px 2px 0px rgba(16, 24, 40, 0.1),
+    0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+  --shadow-tooltip: 0px 4px 6px -2px rgba(16, 24, 40, 0.05),
+    -8px 0px 20px 8px rgba(16, 24, 40, 0.05);
+
+  --drop-shadow-4xl: 0 35px 35px rgba(0, 0, 0, 0.25),
+    0 45px 65px rgba(0, 0, 0, 0.15);
+
+  --z-index-1: 1;
+  --z-index-9: 9;
+  --z-index-99: 99;
+  --z-index-999: 999;
+  --z-index-9999: 9999;
+  --z-index-99999: 99999;
+  --z-index-999999: 999999;
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  body {
+    @apply relative font-normal font-outfit z-1 bg-gray-50 dark:bg-gray-900;
+  }
+}
+
+@utility menu-item {
+  @apply relative flex items-center w-full gap-3 px-3 py-2 font-medium rounded-lg text-sm;
+}
+
+@utility menu-item-active {
+  @apply bg-brand-50 text-brand-500 dark:bg-brand-500/[0.12] dark:text-brand-400;
+}
+
+@utility menu-item-inactive {
+  @apply text-gray-700 hover:bg-gray-100 group-hover:text-gray-700 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300;
+}
+
+@utility menu-item-icon {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400;
+}
+
+@utility menu-item-icon-active {
+  @apply text-brand-500 dark:text-brand-400;
+}
+
+@utility menu-item-icon-size {
+  & svg {
+    @apply !size-6;
+  }
+}
+
+@utility menu-item-icon-inactive {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300;
+}
+
+@utility menu-item-arrow {
+  @apply relative;
+}
+
+@utility menu-item-arrow-active {
+  @apply rotate-180 text-brand-500 dark:text-brand-400;
+}
+
+@utility menu-item-arrow-inactive {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300;
+}
+
+@utility menu-dropdown-item {
+  @apply relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium;
+}
+@utility menu-dropdown-item-active {
+  @apply bg-brand-50 text-brand-500 dark:bg-brand-500/[0.12] dark:text-brand-400;
+}
+
+@utility menu-dropdown-item-inactive {
+  @apply text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5;
+}
+
+@utility menu-dropdown-badge {
+  @apply text-success-600 dark:text-success-500 block rounded-full px-2.5 py-0.5 text-xs font-medium uppercase;
+}
+
+@utility menu-dropdown-badge-active {
+  @apply bg-success-100 dark:bg-success-500/20;
+}
+
+@utility menu-dropdown-badge-inactive {
+  @apply bg-success-50 group-hover:bg-success-100 dark:bg-success-500/15 dark:group-hover:bg-success-500/20;
+}
+
+@utility menu-dropdown-badge-pro {
+  @apply text-brand-600 dark:text-brand-500 block rounded-full px-2.5 py-0.5 text-xs font-medium uppercase;
+}
+
+@utility menu-dropdown-badge-pro-active {
+  @apply bg-brand-100 dark:bg-brand-500/20;
+}
+
+@utility menu-dropdown-badge-pro-inactive {
+  @apply bg-brand-50 group-hover:bg-brand-100 dark:bg-brand-500/15 dark:group-hover:bg-brand-500/20;
+}
+
+@utility no-scrollbar {
+  /* Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    @apply size-1.5;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply rounded-full;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 rounded-full dark:bg-gray-700;
+  }
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #344054;
+}
+
+/* For Remove Date Icon */
+input[type="date"]::-webkit-inner-spin-button,
+input[type="time"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none !important;
+}
+
+.tableCheckbox:checked ~ span span {
+  @apply opacity-100;
+}
+.tableCheckbox:checked ~ span {
+  @apply border-brand-500 bg-brand-500;
+}
+
+/* third-party libraries CSS */
+.apexcharts-canvas,
+.apexcharts-canvas * {
+  direction: ltr !important;
+}
+
+.apexcharts-legend-text {
+  @apply !text-gray-700 dark:!text-gray-400;
+}
+
+.apexcharts-text {
+  @apply !fill-gray-700 dark:!fill-gray-400;
+}
+
+.apexcharts-tooltip.apexcharts-theme-light,
+.apexcharts-tooltip {
+  @apply gap-1 !rounded-lg !border-gray-200 !bg-white p-3 !shadow-theme-sm dark:!border-gray-800 dark:!bg-gray-900;
+}
+
+.apexcharts-tooltip-marker {
+  margin-right: 6px;
+  height: 6px;
+  width: 6px;
+}
+.apexcharts-legend-text {
+  @apply !pl-5 !text-gray-700 dark:!text-gray-400;
+}
+.apexcharts-tooltip-series-group {
+  @apply !p-0;
+}
+.apexcharts-tooltip-y-group {
+  @apply !p-0;
+}
+.apexcharts-tooltip-title {
+  @apply !mb-0 !border-b-0 !bg-transparent !p-0 !text-[10px] !leading-4 !text-gray-800 dark:!text-white/90;
+}
+.apexcharts-tooltip-text {
+  @apply !text-xs !text-gray-700 dark:!text-white/90;
+}
+.apexcharts-tooltip-text-y-value {
+  @apply !font-medium;
+}
+
+.apexcharts-gridline {
+  @apply !stroke-gray-100 dark:!stroke-gray-800;
+}
+#chartTwo .apexcharts-datalabels-group {
+  @apply !-translate-y-24;
+}
+#chartTwo .apexcharts-datalabels-group .apexcharts-text {
+  @apply !fill-gray-800 !font-semibold dark:!fill-white/90;
+}
+
+#chartEleven .apexcharts-datalabels-group .apexcharts-text,
+#chartDarkStyle .apexcharts-datalabels-group .apexcharts-text {
+  @apply !fill-gray-800 !font-semibold dark:!fill-white/90;
+}
+
+#chartDarkStyle .apexcharts-datalabels-group .apexcharts-datalabel-label,
+.chartDarkStyle .apexcharts-datalabels-group .apexcharts-datalabel-label {
+  @apply !fill-gray-500 !font-normal dark:!fill-gray-400;
+}
+
+#chartSixteen .apexcharts-legend {
+  @apply !p-0 !pl-6;
+}
+
+.jvectormap-container {
+  @apply !bg-gray-50 dark:!bg-gray-900;
+}
+.jvectormap-region.jvectormap-element {
+  @apply !fill-gray-300 hover:!fill-brand-500 dark:!fill-gray-700 dark:hover:!fill-brand-500;
+}
+.jvectormap-marker.jvectormap-element {
+  @apply !stroke-gray-200 dark:!stroke-gray-800;
+}
+.jvectormap-tip {
+  @apply !bg-brand-500 !border-none !px-2 !py-1;
+}
+.jvectormap-zoomin,
+.jvectormap-zoomout {
+  @apply !hidden;
+}
+
+.stocks-slider-outer .swiper-button-next:after,
+.stocks-slider-outer .swiper-button-prev:after {
+  @apply hidden;
+}
+
+.stocks-slider-outer .swiper-button-next,
+.stocks-slider-outer .swiper-button-prev {
+  @apply !static mt-0 h-8 w-9 rounded-full border dark:hover:bg-white/[0.05] border-gray-200 !text-gray-700 transition hover:bg-gray-100 dark:border-white/[0.03] dark:bg-gray-800 dark:!text-gray-400  dark:hover:!text-white/90;
+}
+
+.stocks-slider-outer .swiper-button-next.swiper-button-disabled,
+.stocks-slider-outer .swiper-button-prev.swiper-button-disabled {
+  @apply bg-white opacity-50 dark:bg-gray-900;
+}
+
+.stocks-slider-outer .swiper-button-next svg,
+.stocks-slider-outer .swiper-button-prev svg {
+  @apply !h-auto !w-auto rtl:rotate-180;
+  fill: none;
+}
+/* flatpicker css start */
+
+.flatpickr-wrapper {
+  @apply w-full;
+}
+.flatpickr-calendar {
+  @apply mt-2 rounded-xl! border! border-gray-200! bg-white! p-5! text-gray-500! shadow-none! 2xsm:w-auto! dark:border-white/5! dark:bg-gray-950! dark:text-gray-400! dark:shadow-theme-xl!;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+  @apply stroke-brand-500;
+}
+
+.flatpickr-calendar.arrowTop:before,
+.flatpickr-calendar.arrowTop:after {
+  @apply hidden;
+}
+
+.flatpickr-current-month {
+  @apply p-0!;
+}
+
+.flatpickr-current-month .cur-month,
+.flatpickr-current-month input.cur-year {
+  @apply h-auto! pt-0! text-lg! font-medium! text-gray-800! dark:text-white/90!;
+}
+
+.flatpickr-prev-month,
+.flatpickr-next-month {
+  @apply p-0!;
+}
+
+.flatpickr-weekdays {
+  @apply mt-6 mb-4 h-auto bg-transparent!;
+}
+
+.flatpickr-weekday {
+  @apply bg-transparent! text-sm! font-medium! text-gray-500! dark:text-gray-400!;
+}
+
+.flatpickr-day {
+  @apply flex! items-center! text-sm! font-medium! text-gray-800! dark:text-white/90! dark:hover:border-gray-300! dark:hover:bg-gray-900!;
+}
+
+.flatpickr-day.nextMonthDay,
+.flatpickr-day.prevMonthDay {
+  @apply text-gray-400!;
+}
+
+.flatpickr-months > .flatpickr-month {
+  background: none !important;
+}
+
+.flatpickr-month .flatpickr-current-month .flatpickr-monthDropdown-months {
+  background: none !important;
+  appearance: none;
+  background-image: none !important;
+  font-weight: 500;
+}
+
+.flatpickr-month .flatpickr-current-month .flatpickr-monthDropdown-months:focus {
+  outline: none !important;
+  border: 0 !important;
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  @apply top-7! bg-transparent! dark:fill-white! dark:text-white!;
+}
+
+.flatpickr-months .flatpickr-prev-month.flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-prev-month {
+  @apply start-7! end-auto!;
+}
+
+.flatpickr-months .flatpickr-prev-month.flatpickr-next-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-next-month {
+  @apply start-auto! end-7!;
+}
+
+.flatpickr-days {
+  @apply border-0!;
+}
+
+span.flatpickr-weekday,
+.flatpickr-months .flatpickr-month {
+  @apply bg-none! dark:fill-white! dark:text-white!;
+}
+
+.flatpickr-rContainer {
+  @apply dark:bg-gray-950;
+}
+
+.flatpickr-innerContainer {
+  @apply border-b-0!;
+}
+
+.flatpickr-day.inRange {
+  box-shadow:
+    -5px 0 0 #f9fafb,
+    5px 0 0 #f9fafb !important;
+  @apply dark:shadow-datepicker!;
+}
+
+.flatpickr-day.inRange,
+.flatpickr-day.prevMonthDay.inRange,
+.flatpickr-day.nextMonthDay.inRange,
+.flatpickr-day.today.inRange,
+.flatpickr-day.prevMonthDay.today.inRange,
+.flatpickr-day.nextMonthDay.today.inRange,
+.flatpickr-day:hover,
+.flatpickr-day.prevMonthDay:hover,
+.flatpickr-day.nextMonthDay:hover,
+.flatpickr-day:focus,
+.flatpickr-day.prevMonthDay:focus,
+.flatpickr-day.nextMonthDay:focus {
+  @apply border-gray-50! bg-gray-50! dark:border-0! dark:border-white/5! dark:bg-white/5!;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.selected,
+.flatpickr-day.endRange {
+  @apply text-white! dark:text-white!;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected.inRange,
+.flatpickr-day.startRange.inRange,
+.flatpickr-day.endRange.inRange,
+.flatpickr-day.selected:focus,
+.flatpickr-day.startRange:focus,
+.flatpickr-day.endRange:focus,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover,
+.flatpickr-day.selected.prevMonthDay,
+.flatpickr-day.startRange.prevMonthDay,
+.flatpickr-day.endRange.prevMonthDay,
+.flatpickr-day.selected.nextMonthDay,
+.flatpickr-day.startRange.nextMonthDay,
+.flatpickr-day.endRange.nextMonthDay {
+  background: #465fff;
+  @apply border-brand-500! bg-brand-500! hover:border-brand-500! hover:bg-brand-500!;
+}
+
+.flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
+  box-shadow: -10px 0 0 #465fff;
+}
+
+[dir='rtl'] .flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
+[dir='rtl'] .flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
+[dir='rtl'] .flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
+  box-shadow: 10px 0 0 #465fff;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg,
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+  @apply fill-none!;
+}
+
+.flatpickr-calendar.static {
+  @apply start-auto end-0;
+}
+
+@media (max-width: 525px) {
+  .flatpickr-calendar.static {
+    @apply start-auto! end-0! ms-0! -me-7.5!;
+  }
+}
+.flatpickr-time input {
+  background-color: #f9fafb !important;
+}
+.flatpickr-calendar.static.flatpickr-right {
+  @apply right-0 left-auto rtl:right-auto rtl:left-0;
+}
+.flatpickr-calendar.static.flatpickr-left {
+  @apply left-0 right-auto rtl:left-auto rtl:right-0;
+}
+.flatpickr-calendar.hasTime {
+  width: 300px !important;
+}
+.flatpickr-calendar.hasTime .flatpickr-time {
+  border: transparent !important;
+}
+.fc .fc-view-harness {
+  @apply max-w-full overflow-x-auto custom-scrollbar;
+}
+.fc-dayGridMonth-view.fc-view.fc-daygrid {
+  @apply min-w-[718px];
+}
+.fc .fc-scrollgrid-section > * {
+  border-right-width: 0;
+  border-bottom-width: 0;
+}
+.fc .fc-scrollgrid {
+  border-left-width: 0;
+}
+.fc .fc-toolbar.fc-header-toolbar {
+  @apply flex-col gap-4 px-6 pt-6 sm:flex-row;
+}
+.fc-button-group {
+  @apply gap-2;
+}
+.fc-button-group .fc-button {
+  @apply flex h-10 w-10 items-center justify-center !rounded-lg border border-gray-200 bg-transparent hover:border-gray-200 hover:bg-gray-50 focus:shadow-none active:!border-gray-200 active:!bg-transparent active:!shadow-none dark:border-gray-800 dark:hover:border-gray-800 dark:hover:bg-gray-900 dark:active:!border-gray-800;
+}
+
+.fc-button-group .fc-button.fc-prev-button:before {
+  @apply inline-block mt-1;
+  content: url("data:image/svg+xml,%3Csvg width='25' height='24' viewBox='0 0 25 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.0068 6L9.75684 12.25L16.0068 18.5' stroke='%23344054' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+}
+.fc-button-group .fc-button.fc-next-button:before {
+  @apply inline-block mt-1;
+  content: url("data:image/svg+xml,%3Csvg width='25' height='24' viewBox='0 0 25 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.50684 19L15.7568 12.75L9.50684 6.5' stroke='%23344054' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+}
+.dark .fc-button-group .fc-button.fc-prev-button:before {
+  content: url("data:image/svg+xml,%3Csvg width='25' height='24' viewBox='0 0 25 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.0068 6L9.75684 12.25L16.0068 18.5' stroke='%2398A2B3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+}
+.dark .fc-button-group .fc-button.fc-next-button:before {
+  content: url("data:image/svg+xml,%3Csvg width='25' height='24' viewBox='0 0 25 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.50684 19L15.7568 12.75L9.50684 6.5' stroke='%2398A2B3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+}
+.fc-button-group .fc-button .fc-icon {
+  @apply hidden;
+}
+.fc-addEventButton-button {
+  @apply !rounded-lg !border-0 !bg-brand-500 !px-4 !py-2.5 !text-sm !font-medium hover:!bg-brand-600 focus:!shadow-none;
+}
+.fc-toolbar-title {
+  @apply !text-lg !font-medium text-gray-800 dark:text-white/90;
+}
+/* FullCalendar Dark Mode & Theming */
+html.dark .fc .fc-daygrid-day,
+html.dark .fc .fc-daygrid-day-frame,
+html.dark .fc td,
+html.dark td.fc-classic-Jk3,
+html.dark .fc-daygrid-day.fc-classic-Jk3 {
+  background-color: transparent !important;
+}
+
+html.dark .fc [role="dialog"],
+html.dark [role="dialog"].fc-classic-Jk3,
+html.dark .fc-popover,
+html.dark .fc-popover.fc-classic-Jk3,
+html.dark .fc-more-popover {
+  background-color: var(--color-gray-900, #111827) !important;
+}
+
+html.dark .fc table,
+html.dark .fc td,
+html.dark .fc th,
+html.dark .fc .fc-scrollgrid,
+html.dark .fc-classic-C1x {
+  border-color: var(--color-gray-800, #1f2937) !important;
+}
+
+.dark .event-fc-color .fc-event-title,
+.dark .event-fc-color .fc-event-time,
+.dark .fc-event-title {
+  color: #ffffff !important;
+}
+
+:root[data-color-scheme="dark"],
+:root.dark,
+html.dark,
+html.dark body,
+html.dark #calendar,
+html.dark full-calendar,
+.dark {
+  --fc-classic-background: transparent !important;
+  --fc-classic-border: var(--color-gray-800, #1f2937) !important;
+  --fc-classic-strong-border: var(--color-gray-700, #374151) !important;
+  --fc-classic-foreground: #ffffff !important;
+  --fc-classic-faint: rgba(255, 255, 255, 0.04) !important;
+  --fc-classic-muted: rgba(255, 255, 255, 0.08) !important;
+  --fc-classic-strong: rgba(255, 255, 255, 0.14) !important;
+  --fc-classic-faint-foreground: #9ca3af !important;
+  --fc-classic-muted-foreground: #9ca3af !important;
+  --fc-classic-today: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark .fc,
+.dark .fc-theme-classic,
+.dark .fc-theme-standard {
+  --fc-classic-background: transparent !important;
+  --fc-classic-border: var(--color-gray-800, #1f2937) !important;
+}
+
+.dark .fc table,
+.dark .fc td,
+.dark .fc th,
+.dark .fc .fc-scrollgrid,
+.dark .fc .fc-theme-classic td,
+.dark .fc .fc-theme-classic th,
+.dark .fc .fc-theme-standard td,
+.dark .fc .fc-theme-standard th {
+  border-color: var(--color-gray-800, #1f2937) !important;
+}
+
+.dark .fc .fc-daygrid-day,
+.dark .fc .fc-daygrid-day-frame,
+.dark .fc .fc-timegrid-slot,
+.dark .fc .fc-timegrid-col {
+  background-color: transparent !important;
+}
+
+.dark .fc .fc-daygrid-day.fc-day-today {
+  background-color: transparent !important;
+}
+
+.dark .fc .fc-daygrid-day.fc-day-today .fc-scrollgrid-sync-inner,
+.dark .fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-frame {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+.dark .fc .fc-col-header-cell,
+.dark .fc th {
+  background-color: var(--color-gray-900, #111827) !important;
+  border-color: var(--color-gray-800, #1f2937) !important;
+}
+
+.dark .fc .fc-daygrid-day-number {
+  color: var(--color-gray-400, #9ca3af) !important;
+}
+
+.dark .fc .fc-col-header-cell-cushion {
+  color: var(--color-gray-400, #9ca3af) !important;
+}
+
+.dark .fc-timegrid-slot-label-frame,
+.dark .fc .fc-timegrid-axis-cushion {
+  color: var(--color-gray-400, #9ca3af) !important;
+}
+
+.dark .fc .fc-timegrid-slot-minor {
+  border-top-style: dashed !important;
+  border-top-color: var(--color-gray-800, #1f2937) !important;
+}
+
+.fc-theme-standard th {
+  @apply !border-x-0 border-t !border-gray-200 bg-gray-50 !text-left dark:!border-gray-800 dark:bg-gray-900;
+}
+.fc-theme-standard td,
+.fc-theme-standard .fc-scrollgrid {
+  @apply !border-gray-200 dark:!border-gray-800;
+}
+.fc .fc-col-header-cell-cushion {
+  @apply !px-5 !py-4 text-sm font-medium uppercase text-gray-400;
+}
+.fc .fc-daygrid-day.fc-day-today {
+  @apply bg-transparent;
+}
+.fc .fc-daygrid-day {
+  @apply p-2;
+}
+.fc .fc-daygrid-day.fc-day-today .fc-scrollgrid-sync-inner {
+  @apply rounded-sm bg-gray-100 dark:bg-white/[0.03];
+}
+.fc .fc-daygrid-day-number {
+  @apply !p-3 text-sm font-medium text-gray-700 dark:text-gray-400;
+}
+.fc .fc-daygrid-day-top {
+  @apply flex-row-reverse;
+}
+[dir="rtl"] .fc .fc-daygrid-day-top {
+  @apply flex-row;
+}
+.fc .fc-day-other .fc-daygrid-day-top {
+  opacity: 1;
+}
+.fc .fc-day-other .fc-daygrid-day-top .fc-daygrid-day-number {
+  @apply text-gray-400 dark:text-white/30;
+}
+.custom-calendar .fc-daygrid-event {
+  @apply border-0! bg-transparent! shadow-none! hover:shadow-none! focus:outline-none!;
+}
+.custom-calendar .fc-daygrid-event .fc-event-main {
+  @apply p-0! border-0! bg-transparent!;
+}
+.custom-calendar .fc-event {
+  @apply focus:shadow-none;
+}
+.fc-direction-ltr .fc-timegrid-slot-label-frame {
+  @apply px-3 py-1.5 text-left text-sm font-medium text-gray-500 dark:text-gray-400;
+}
+.fc .fc-timegrid-axis-cushion {
+  @apply text-sm font-medium text-gray-500 dark:text-gray-400;
+}
+/* flatpicker css end */
+.input-date-icon::-webkit-inner-spin-button,
+.input-date-icon::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  -webkit-appearance: none;
+}
+
+.swiper-button-prev svg,
+.swiper-button-next svg {
+  @apply !h-auto !w-auto;
+  fill: none;
+}
+
+.carouselTwo .swiper-button-next:after,
+.carouselTwo .swiper-button-prev:after,
+.carouselFour .swiper-button-next:after,
+.carouselFour .swiper-button-prev:after {
+  @apply hidden;
+}
+.carouselTwo .swiper-button-next.swiper-button-disabled,
+.carouselTwo .swiper-button-prev.swiper-button-disabled,
+.carouselFour .swiper-button-next.swiper-button-disabled,
+.carouselFour .swiper-button-prev.swiper-button-disabled {
+  @apply bg-white/60 !opacity-100;
+}
+.carouselTwo .swiper-button-next,
+.carouselTwo .swiper-button-prev,
+.carouselFour .swiper-button-next,
+.carouselFour .swiper-button-prev {
+  @apply h-10 w-10 rounded-full border-[0.5px] border-white/10 bg-white/90 !text-gray-700 shadow-slider-navigation backdrop-blur-[10px];
+}
+
+.carouselTwo .swiper-button-prev,
+.carouselFour .swiper-button-prev {
+  @apply !left-3 sm:!left-4 rtl:!left-auto rtl:!right-3 sm:rtl:!right-4;
+}
+
+.carouselTwo .swiper-button-next,
+.carouselFour .swiper-button-next {
+  @apply !right-3 sm:!right-4 rtl:!right-auto rtl:!left-3 sm:rtl:!left-4;
+}
+
+.carouselThree .swiper-pagination,
+.carouselFour .swiper-pagination {
+  @apply !bottom-3 !left-1/2 inline-flex !w-auto -translate-x-1/2 items-center gap-1.5 rounded-[40px] border-[0.5px] border-white/10 bg-white/60 px-2 py-1.5 shadow-slider-navigation backdrop-blur-[10px] sm:!bottom-5;
+}
+
+.carouselThree .swiper-pagination-bullet,
+.carouselFour .swiper-pagination-bullet {
+  @apply !m-0 h-2.5 w-2.5 bg-white opacity-100 shadow-theme-xs duration-200 ease-in-out;
+}
+
+.carouselThree .swiper-pagination-bullet-active,
+.carouselFour .swiper-pagination-bullet-active {
+  @apply w-6.5 rounded-xl;
+}
+
+.form-check-input:checked ~ span {
+  @apply border-[6px] border-brand-500 bg-white dark:bg-gray-900 dark:border-brand-500;
+}
+
+.form-check-danger .form-check-input:checked ~ span {
+  @apply border-error-500 dark:border-error-500;
+}
+
+.form-check-success .form-check-input:checked ~ span {
+  @apply border-success-500 dark:border-success-500;
+}
+
+.form-check-primary .form-check-input:checked ~ span {
+  @apply border-brand-500 dark:border-brand-500;
+}
+
+.form-check-warning .form-check-input:checked ~ span {
+  @apply border-orange-500 dark:border-orange-500;
+}
+
+.taskCheckbox:checked ~ .box span {
+  @apply opacity-100 bg-brand-500;
+}
+.taskCheckbox:checked ~ p {
+  @apply text-gray-400 line-through;
+}
+.taskCheckbox:checked ~ .box {
+  @apply border-brand-500 bg-brand-500 dark:border-brand-500;
+}
+
+.task {
+  transition: all 0.2s ease; /* Smooth transition for visual effects */
+}
+
+.task {
+  border-radius: 0.75rem;
+  box-shadow: 0px 1px 3px 0px rgba(16, 24, 40, 0.1),
+    0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+  opacity: 0.8;
+  cursor: grabbing; /* Changes the cursor to indicate dragging */
+}
+
+.custom-calendar .fc-h-event {
+  background-color: transparent;
+  border: none;
+  color: black;
+}
+.fc.fc-media-screen {
+  @apply min-h-screen;
+}
+
+/* FullCalendar Style Overrides */
+.custom-calendar .fc-scroller {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.custom-calendar .fc-classic-yth {
+  @apply gap-0!;
+}
+
+.dark .event-fc-color .fc-event-title,
+.dark .fc-event-title {
+  @apply text-white!;
+}
+
+/* Update year view to show bookmark trigger */
+.custom-calendar.fc-multimonth [role="gridcell"] > .fc-g2,
+.custom-calendar .fc-multimonth [role="gridcell"] > .fc-g2,
+.custom-calendar.fc-multimonth [role="gridcell"] > .fc-GV,
+.custom-calendar .fc-multimonth [role="gridcell"] > .fc-GV,
+.custom-calendar.fc-multimonth [role="gridcell"] > div:nth-child(2),
+.custom-calendar .fc-multimonth [role="gridcell"] > div:nth-child(2) {
+  max-height: 0 !important;
+  min-height: 0 !important;
+  flex-grow: 0 !important;
+  flex-basis: 0 !important;
+}
+
+@media (max-width: 639px) {
+  .custom-calendar:has(.fc-multimonth) .fc-toolbar,
+  .custom-calendar.fc-multimonth .fc-toolbar {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  /* Month Title sticks below the dashboard AppHeader (56px) */
+  .custom-calendar:has(.fc-multimonth) [role="grid"] [id*="month-"],
+  .custom-calendar .fc-multimonth [role="grid"] [id*="month-"],
+  .custom-calendar.fc-multimonth [role="grid"] [id*="month-"],
+  .custom-calendar [role="grid"].fc-multimonth [id*="month-"] {
+    position: sticky !important;
+    top: 56px !important;
+    z-index: 10 !important;
+    background-color: #ffffff !important;
+    margin-bottom: 0 !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .dark .custom-calendar:has(.fc-multimonth) [role="grid"] [id*="month-"],
+  .dark .custom-calendar .fc-multimonth [role="grid"] [id*="month-"],
+  .dark .custom-calendar.fc-multimonth [role="grid"] [id*="month-"],
+  .dark .custom-calendar [role="grid"].fc-multimonth [id*="month-"] {
+    background-color: #111827 !important;
+  }
+
+  /* Day Header (SUN MON TUE...) sticks directly below the Month Title */
+  .custom-calendar:has(.fc-multimonth)
+    [role="grid"]
+    [role="row"]:has([role="columnheader"]),
+  .custom-calendar:has(.fc-multimonth)
+    [role="grid"]
+    .fc-multimonth-day-header-row,
+  .custom-calendar:has(.fc-multimonth) [role="grid"] .fc-daygrid-header,
+  .custom-calendar
+    .fc-multimonth
+    [role="grid"]
+    [role="row"]:has([role="columnheader"]),
+  .custom-calendar .fc-multimonth [role="grid"] .fc-multimonth-day-header-row,
+  .custom-calendar .fc-multimonth [role="grid"] .fc-daygrid-header,
+  .custom-calendar.fc-multimonth
+    [role="grid"]
+    [role="row"]:has([role="columnheader"]),
+  .custom-calendar.fc-multimonth [role="grid"] .fc-multimonth-day-header-row,
+  .custom-calendar.fc-multimonth [role="grid"] .fc-daygrid-header,
+  .custom-calendar
+    [role="grid"].fc-multimonth
+    [role="row"]:has([role="columnheader"]),
+  .custom-calendar [role="grid"].fc-multimonth .fc-multimonth-day-header-row,
+  .custom-calendar [role="grid"].fc-multimonth .fc-daygrid-header {
+    position: sticky !important;
+    top: 92px !important;
+    z-index: 9 !important;
+    background-color: #f9fafb !important;
+  }
+  .dark
+    .custom-calendar:has(.fc-multimonth)
+    [role="grid"]
+    [role="row"]:has([role="columnheader"]),
+  .dark
+    .custom-calendar:has(.fc-multimonth)
+    [role="grid"]
+    .fc-multimonth-day-header-row,
+  .dark .custom-calendar:has(.fc-multimonth) [role="grid"] .fc-daygrid-header,
+  .dark
+    .custom-calendar
+    .fc-multimonth
+    [role="grid"]
+    [role="row"]:has([role="columnheader"]),
+  .dark
+    .custom-calendar
+    .fc-multimonth
+    [role="grid"]
+    .fc-multimonth-day-header-row,
+  .dark .custom-calendar .fc-multimonth [role="grid"] .fc-daygrid-header,
+  .dark
+    .custom-calendar.fc-multimonth
+    [role="grid"]
+    [role="row"]:has([role="columnheader"]),
+  .dark
+    .custom-calendar.fc-multimonth
+    [role="grid"]
+    .fc-multimonth-day-header-row,
+  .dark .custom-calendar.fc-multimonth [role="grid"] .fc-daygrid-header,
+  .dark
+    .custom-calendar
+    [role="grid"].fc-multimonth
+    [role="row"]:has([role="columnheader"]),
+  .dark
+    .custom-calendar
+    [role="grid"].fc-multimonth
+    .fc-multimonth-day-header-row,
+  .dark .custom-calendar [role="grid"].fc-multimonth .fc-daygrid-header {
+    background-color: #111827 !important;
+  }
+
+  /* Reset FullCalendar margin math to avoid whitespace gaps */
+  .custom-calendar:has(.fc-multimonth) [role="grid"] > div,
+  .custom-calendar .fc-multimonth [role="grid"] > div,
+  .custom-calendar.fc-multimonth [role="grid"] > div,
+  .custom-calendar [role="grid"].fc-multimonth > div {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .custom-calendar:has(.fc-multimonth) [role="grid"] > div > div,
+  .custom-calendar .fc-multimonth [role="grid"] > div > div,
+  .custom-calendar.fc-multimonth [role="grid"] > div > div,
+  .custom-calendar [role="grid"].fc-multimonth > div > div {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Remove inner month border and border radius on small devices */
+  .custom-calendar:has(.fc-multimonth) [role="grid"] > div:last-child,
+  .custom-calendar .fc-multimonth [role="grid"] > div:last-child,
+  .custom-calendar.fc-multimonth [role="grid"] > div:last-child,
+  .custom-calendar [role="grid"].fc-multimonth > div:last-child {
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  .custom-calendar:has(.fc-multimonth) [role="grid"] [role="columnheader"],
+  .custom-calendar .fc-multimonth [role="grid"] [role="columnheader"],
+  .custom-calendar.fc-multimonth [role="grid"] [role="columnheader"],
+  .custom-calendar [role="grid"].fc-multimonth [role="columnheader"] {
+    border-radius: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .custom-calendar .fc-timegrid {
+    min-width: 580px;
+  }
+}
+
+.simplebar-scrollbar::before {
+  @apply !bg-gray-200 !rounded-full dark:!bg-gray-700 !opacity-100;
+}
+.dark .simplebar-scrollbar::before {
+  @apply !bg-gray-700;
+}
+
+.simplebar-scrollbar.simplebar-visible:before {
+  @apply opacity-100;
+}
+
+/* Code Editor */
+code[class*="language-"],
+pre[class*="language-"] {
+  text-shadow: none;
+  color: #344054;
+  overflow: hidden !important;
+  font-size: 14px;
+  margin: 0;
+  padding: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  text-align: justify;
+}
+
+.dark code[class*="language-"],
+.dark pre[class*="language-"] {
+  text-shadow: none;
+  color: #98a2b3;
+}
+[data-theme="light"] .language-html {
+  background-color: #ffffff !important;
+}
+[data-theme="dark"] .language-html {
+  background-color: #171f2e !important;
+}
+.token {
+  text-shadow: none;
+  font-size: 14px;
+}
+.token.doctype-tag,
+.token.name {
+  color: #018001;
+}
+.token.tag {
+  color: #267f99;
+}
+.token.selector {
+  color: #267f99;
+}
+.token.property {
+  color: #0070c1;
+}
+.token.language-css {
+  color: #1b00ff;
+}
+.token.attr-name {
+  color: #98a2b3;
+}
+.token.attr-value {
+  color: #a31615;
+}
+.token.punctuation {
+  color: #344054;
+}
+.dark .token.punctuation {
+  color: #98a2b3;
+}
+
+pre[class*="language-"].line-numbers,
+pre.line-numbers {
+  position: relative;
+  padding-left: 2.8em !important;
+  counter-reset: linenumber;
+}
+
+pre[class*="language-"].line-numbers > code,
+pre.line-numbers > code {
+  position: relative;
+  white-space: inherit;
+}
+
+.line-numbers .line-numbers-rows {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  font-size: 100%;
+  left: -2.8em;
+  width: 2.5em;
+  letter-spacing: -1px;
+  border-right: 0 !important;
+  user-select: none;
+}
+
+.line-numbers-rows > span {
+  display: block;
+  counter-increment: linenumber;
+}
+
+.line-numbers-rows > span:before {
+  content: counter(linenumber);
+  color: #98a2b3;
+  display: block;
+  padding-right: 0.8em;
+  text-align: right;
+}
+
+.dark .line-numbers-rows > span:before {
+  color: #667085;
+}
+/* @media screen and (max-width: 525px) {
+  .flatpickr-calendar.static {
+    margin-right: -60px !important;
+  }
+} */
+
+@utility docs-menu-item {
+  @apply block rounded-lg px-3 py-1.5 text-sm transition-colors duration-150;
+}
+
+@utility docs-menu-item-active {
+  @apply bg-brand-50 text-brand-500 dark:bg-brand-500/[0.12] dark:text-brand-400;
+}
+
+@utility docs-menu-item-inactive {
+  @apply text-gray-500 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white;
+}
+
+@utility docs-border-item {
+  @apply -ms-[1.5px] block border-s-[1.5px] ps-4 text-sm font-normal transition-colors duration-200;
+}
+
+@utility docs-border-item-active {
+  @apply border-brand-500 text-brand-500;
+}
+
+@utility docs-border-item-inactive {
+  @apply border-transparent text-gray-500 hover:border-gray-800 hover:text-gray-800 dark:text-gray-400 dark:hover:border-gray-400 dark:hover:text-gray-200;
+}
+
+@utility nav-icon-item {
+  @apply flex size-10 items-center justify-center rounded-full;
+}
+
+@utility nav-icon-item-active {
+  @apply border border-gray-200 bg-white text-brand-500 dark:border-gray-800 dark:bg-gray-900;
+}
+
+@utility nav-icon-item-inactive {
+  @apply border border-transparent text-gray-500 hover:border-gray-200 hover:bg-white hover:text-brand-500 dark:text-gray-400 dark:hover:border-gray-800 dark:hover:bg-gray-900 dark:hover:text-brand-500;
+}
+
+#card-slider-prev.swiper-button-disabled,
+#card-slider-next.swiper-button-disabled {
+  @apply pointer-events-none opacity-50;
+}
+
+/* ==========================================================================
+   RTL Overrides & Localization Utilities
+   ========================================================================== */
+
+/* Static flatpickr calendars open from the input's start edge in RTL (extends to the right) */
+[dir="rtl"] .flatpickr-calendar.static,
+[dir="rtl"] .custom-datepicker .flatpickr-calendar.static.open {
+  left: 0 !important;
+  right: auto !important;
+}
+@media (max-width: 525px) {
+  [dir="rtl"] .flatpickr-calendar.static {
+    margin-inline: 0 !important;
+    margin-left: -30px !important;
+  }
+}
+
+[dir="rtl"] .flatpickr-calendar.arrowTop:before,
+[dir="rtl"] .flatpickr-calendar.arrowTop:after {
+  left: 22px;
+  right: auto;
+}
+
+/* Flatpickr arrows stay natural */
+
+[dir="rtl"] .apexcharts-tooltip {
+  direction: rtl;
+  text-align: right;
+}
+
+/* end apexcharts rtl overrides */
+/* Vector maps (jsvectormap) keep LTR geometry in RTL */
+[dir="rtl"] .jvm-container,
+[dir="rtl"] app-country-map,
+[dir="rtl"] app-vector-map-one,
+[dir="rtl"] app-vector-map-two,
+[dir="rtl"] app-vector-map-three,
+[dir="rtl"] .mapOne,
+[dir="rtl"] .mapTwo {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+/* Force code blocks and syntax highlighting to always remain LTR */
+pre,
+code,
+pre code,
+.line-numbers,
+[class*="language-"],
+.prism-code {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+/* Sidebar accordion animation using CSS Grid */
+.menu-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms ease-in-out;
+}
+.menu-accordion.open {
+  grid-template-rows: 1fr;
+}
+.menu-accordion > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ApexCharts tooltip arrow */
+.apexcharts-tooltip-arrow {
+  @apply !border-gray-200 !bg-white dark:!border-gray-800 dark:!bg-gray-900;
+}
+
+/* API Token chart transparent tooltip */
+.api-token-chart .apexcharts-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Map Two — specific vector map overrides */
+#mapTwo .jvectormap-container {
+  @apply bg-transparent!;
+}
+.jvm-region.jvm-element {
+  @apply !fill-gray-300 hover:!fill-brand-500 dark:!fill-gray-700 dark:hover:!fill-brand-500;
+}
+#mapTwo .jvectormap-region.jvectormap-element {
+  fill: #9cb9ff !important;
+  stroke: transparent !important;
+}
+#mapTwo .jvectormap-region.jvectormap-element:hover {
+  fill: #8098f9 !important;
+}
+.dark #mapTwo .jvectormap-region.jvectormap-element {
+  fill: #9cb9ff !important;
+}
+#mapTwo .jvectormap-region[data-code="US"] {
+  fill: #465fff !important;
+}
+#mapTwo .jvectormap-marker.jvectormap-element {
+  fill: #465fff !important;
+  stroke: #ffffff !important;
+  stroke-width: 1.5 !important;
+  fill-opacity: 1 !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+}
+#mapTwo .jvectormap-marker.jvectormap-element:first-of-type {
+  stroke: #ffffff !important;
+  stroke-width: 2 !important;
+  filter: drop-shadow(0 0 3px rgba(70, 95, 255, 0.4)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+}
+
+/* Sales-by-country map (jsvectormap) */
+#mapTwo .jvm-container {
+  @apply bg-transparent!;
+}
+#mapTwo .jvm-region.jvm-element {
+  fill: #9cb9ff !important;
+  stroke: transparent !important;
+}
+#mapTwo .jvm-region.jvm-element:hover {
+  fill: #8098f9 !important;
+}
+.dark #mapTwo .jvm-region.jvm-element {
+  fill: #9cb9ff !important;
+}
+#mapTwo .jvm-region[data-code="US"] {
+  fill: #465fff !important;
+}
+#mapTwo .jvm-marker.jvm-element {
+  fill: #465fff !important;
+  stroke: #ffffff !important;
+  stroke-width: 1.5 !important;
+  fill-opacity: 1 !important;
+}
+
+/* Customer Pin-Point Map */
+#mapCustomerPinPoint .jvectormap-region.jvm-element {
+  fill: #c5d8ff !important;
+  stroke: white !important;
+  stroke-width: 2 !important;
+}
+#mapCustomerPinPoint .jvectormap-region[data-code="US-CA"] { fill: #465fff !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-NV"] { fill: #465fff !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-NY"] { fill: #3538cd !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-FL"] { fill: #3538cd !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-MI"] { fill: #3538cd !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-WA"] { fill: #3538cd !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-TX"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-IL"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-PA"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-OH"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-GA"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-NC"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-CO"] { fill: #9cb9ff !important; }
+#mapCustomerPinPoint .jvectormap-region[data-code="US-AZ"] { fill: #9cb9ff !important; }
+#mapCustomerPinPoint .jvectormap-region.jvectormap-element:hover { fill: #465fff !important; }
+.dark #mapCustomerPinPoint .jvectormap-region.jvectormap-element { stroke: #1f2937 !important; }
+#mapCustomerPinPoint .jvectormap-marker.jvectormap-element {
+  fill: #465fff !important;
+  stroke: white !important;
+  stroke-width: 2 !important;
+  fill-opacity: 1 !important;
+}
+
+/* jsvectormap (Vector Map page) - same look as the Next.js jvectormap styles */
+.jvm-container {
+  @apply !bg-gray-50 dark:!bg-gray-900;
+}
+.jvm-marker.jvm-element {
+  @apply !stroke-gray-200 dark:!stroke-gray-800;
+}
+.jvm-tooltip {
+  @apply !border-none !bg-brand-500 !px-2 !py-1 !text-xs;
+}
+
+/* Country Traffic Analytics */
+#mapTrafficAnalytics .jvm-region[data-code="US"] { fill: #3538cd !important; }
+#mapTrafficAnalytics .jvm-region[data-code="CA"] { fill: #8098f9 !important; }
+#mapTrafficAnalytics .jvm-region[data-code="CN"] { fill: #8098f9 !important; }
+#mapTrafficAnalytics .jvm-region[data-code="FR"] { fill: #9cb9ff !important; }
+#mapTrafficAnalytics .jvm-region[data-code="BR"] { fill: #9cb9ff !important; }
+#mapTrafficAnalytics .jvm-region[data-code="RU"] { fill: #9cb9ff !important; }
+#mapTrafficAnalytics .jvm-region[data-code="AU"] { fill: #adc6ff !important; }
+
+/* Customer Pin-Point Map */
+#mapCustomerPinPoint .jvm-region.jvm-element {
+  fill: #c5d8ff !important;
+  stroke: white !important;
+  stroke-width: 2 !important;
+}
+#mapCustomerPinPoint .jvm-region[data-code="US-CA"] { fill: #465fff !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-NV"] { fill: #465fff !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-NY"] { fill: #3538cd !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-FL"] { fill: #3538cd !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-MI"] { fill: #3538cd !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-WA"] { fill: #3538cd !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-TX"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-IL"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-PA"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-OH"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-GA"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-NC"] { fill: #8098f9 !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-CO"] { fill: #9cb9ff !important; }
+#mapCustomerPinPoint .jvm-region[data-code="US-AZ"] { fill: #9cb9ff !important; }
+#mapCustomerPinPoint .jvm-region.jvm-element:hover { fill: #465fff !important; }
+.dark #mapCustomerPinPoint .jvm-region.jvm-element { stroke: #1f2937 !important; }
+#mapCustomerPinPoint .jvm-marker.jvm-element {
+  fill: #465fff !important;
+  stroke: white !important;
+  stroke-width: 2 !important;
+  fill-opacity: 1 !important;
+}
+
+/* AI Settings range input */
+.ai-settings-range {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-gray-200 outline-hidden dark:bg-gray-800;
+}
+.ai-settings-range {
+  --track: #e5e7eb;
+  --value: 0%;
+  background: linear-gradient(to right, #465fff 0%, #465fff var(--value), var(--track) var(--value), var(--track) 100%);
+}
+:is([dir='rtl'], .rtl) .ai-settings-range {
+  background: linear-gradient(to left, #465fff 0%, #465fff var(--value), var(--track) var(--value), var(--track) 100%);
+}
+.dark .ai-settings-range {
+  --track: #1f2937;
+}
+.ai-settings-range::-webkit-slider-thumb {
+  @apply size-5 cursor-pointer appearance-none rounded-full border-2 border-brand-500 bg-white shadow-xs;
+}
+.ai-settings-range::-moz-range-thumb {
+  @apply size-5 cursor-pointer appearance-none rounded-full border-2 border-brand-500 bg-white shadow-xs;
+}
+
+/* FullCalendar CSS variables */
+:root {
+  --fc-classic-border: var(--color-gray-200);
+}
+.dark {
+  --fc-classic-border: var(--color-gray-800);
+}
+
+/* simplebar RTL fix */
+.simplebar-track.simplebar-vertical {
+  @apply rtl:right-auto! rtl:left-0!;
+}
+
+.cdk-overlay-container {
+  z-index: 99999;
+}
+
+.cdk-overlay-pane {
+  background: transparent !important;
+}
+
+/* 2. ARIKETA */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+  @keyframes move-out {
+      0% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .text-animation span {
+      display: inline-block;
+      animation: move-out 0.6s ease forwards;
+    }
+
+    .text-animation:hover span {
+      animation: move-out 0.6s ease forwards;
+    }
+
+    .text-animation span:nth-child(1) { animation-delay: 0s; }
+    .text-animation span:nth-child(2) { animation-delay: 0.1s; }
+    .text-animation span:nth-child(3) { animation-delay: 0.2s; }
+    .text-animation span:nth-child(4) { animation-delay: 0.3s; }
+    .text-animation span:nth-child(5) { animation-delay: 0.4s; }
+    .text-animation span:nth-child(6) { animation-delay: 0.5s; }
+    .text-animation span:nth-child(7) { animation-delay: 0.6s; }
+
+
+.animate-ripple {
+  animation-delay: calc(var(--i, 0) * 0.2s);
+}
+
+
+@import url('https://fonts.googleapis.com/css?family=IBM+Plex+Sans:400,700&display=swap');
+
+.label {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.label #indicator-check {
+  display: none;
+}
+
+.label #indicator-check:checked + div {
+  margin-left: 100px;
+}
+
+.label:hover .toggle-container {
+  box-shadow: 0px 0px 15px -3px rgba(200, 200, 200, 0.6), inset 0px 0px 18px 5px rgba(0, 0, 0, 0.75);
+}
+
+.label .text {
+  text-align: center;
+  margin-top: 10px;
+  color: #7d7d7d;
+}
+
+.label .text p {
+  font-size: 14px;
+}
+
+.toggle-container {
+  width: 260px;
+  height: 120px;
+  box-shadow: 0px 0px 27px -3px rgba(0, 0, 0, 0.75), inset 0px 0px 18px 5px rgba(0, 0, 0, 0.75);
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-container-inner {
+  box-shadow: inset 0px 0px 70px 15px rgba(0, 0, 0, 0.5);
+  background-color: #101010;
+  width: 240px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.toggle-container-inner-ticks {
+  box-shadow: inset 0px 0px 20px 10px rgba(0, 0, 0, 0.75), inset 0px 25px 26px -26px rgba(236, 236, 236, 0.5);
+  background-color: #080808;
+  display: flex;
+  padding: 10px 30px;
+  position: relative;
+}
+
+.toggle-container-inner-ticks-cover {
+  position: absolute;
+  display: flex;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.toggle-container-inner-ticks-container {
+  display: flex;
+}
+
+.toggle-container-inner-ticks-container .tick {
+  color: white;
+  width: 10px;
+}
+
+.toggle-container-inner-ticks-container .tick::after {
+  content: ' ';
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 25px;
+  width: 2px;
+  height: 10px;
+  background: #8B8B8B;
+  position: absoulute;
+}
+
+.toggle-container-inner-ticks-container .tick.big {
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.toggle-container-inner-ticks-container .tick.big::after {
+  height: 15px;
+  margin-top: 10px;
+}
+
+.toggle-container-inner-ticks-container .tick.big small {
+  font-size: 8px;
+  font-weight: normal;
+}
+
+.toggle-container-inner-ticks-container .tick.e {
+  color: #CB3A3A;
+}
+
+.toggle-container-inner-ticks-container .tick.f {
+  color: #03c703;
+}
+
+.toggle-container-inner-ticks-indicator {
+  width: 10px;
+  display: block;
+  top: 0;
+  bottom: 0;
+  position: absolute;
+  margin-left: 0px;
+  transition: all 1.8s ease;
+  background-color: rgba(250, 22, 22, 0.3);
+}
+
+app-ecommerce:has(.label) {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+app-ecommerce:has(.label) > .max-w-sm {
+  flex: 0 1 24rem;
+  height: 27.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+app-ecommerce:has(.label) > .max-w-sm > div:last-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+app-ecommerce:has(.label) .label {
+  position: static;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+
+/* From Uiverse.io by aadium */ 
+.loader {
+  overflow: hidden;
+  position: relative;
+}
+
+.wheel {
+  fill: rgb(128, 128, 128);
+  font-size: 100px;
+  width: 100px;
+  height: 100px;
+  border-radius: 6em;
+  text-align: center;
+  animation: rolling 1s linear infinite;
+}
+
+#rim {
+  fill: rgb(126, 126, 126);
+}
+
+#tire {
+  fill: rgb(55, 55, 55);
+}
+
+.road {
+  position: absolute;
+  margin-top: -4px;
+  width: 100%;
+  height: 10px;
+  border-radius: 5em;
+  background-color: rgb(55, 55, 55);
+  animation: road-move 2s linear infinite;
+}
+
+@keyframes rolling {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes road-move {
+  from {
+    transform: translateX(-140%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+
+
+/* From Uiverse.io by yeisonordonez - https://uiverse.io/yeisonordonez/short-owl-85
+   MIT License, Copyright (c) yeisonordonez (Yeison Ordoñez) */ 
+.truck-card .car-container {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  margin: auto;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.truck-card .car {
+  position: absolute;
+  background-color: rgb(204, 204, 204);
+  width: 200px;
+  height: 120px;
+  left: 50px;
+  border-top: 4px solid rgb(162, 162, 162);
+  top: 135px;
+  animation: truck-bounce 0.4s infinite;
+}
+
+@keyframes truck-bounce {
+  0% {
+    top: 135px;
+  }
+  50% {
+    top: 132px;
+  }
+}
+
+.truck-card .car::before {
+  content: "";
+  position: absolute;
+  width: 290px;
+  height: 20px;
+  background-color: rgb(46, 46, 81);
+  bottom: -10px;
+}
+
+.truck-card .car::after {
+  content: "";
+  position: absolute;
+  background-color: rgb(229, 229, 229);
+  width: 80px;
+  height: 90px;
+  right: -90px;
+  bottom: 10px;
+  clip-path: polygon(0% 0%, 50% 0, 100% 60%, 100% 100%, 0% 100%);
+}
+
+.truck-card .window {
+  position: absolute;
+  background-color: rgb(126, 191, 226);
+  width: 50px;
+  height: 40px;
+  right: -75px;
+  top: 26px;
+  z-index: 1;
+  clip-path: polygon(0% 0%, 40% 0, 100% 100%, 0% 100%);
+  border: 2px solid rgb(135, 135, 135);
+}
+
+.truck-card .window::before {
+  content: "";
+  position: absolute;
+  background-color: rgb(186, 225, 247);
+  width: 5px;
+  height: 40px;
+  left: 5px;
+  transform: skew(-36deg);
+  box-shadow: 9px 0px rgb(186, 225, 247);
+}
+.truck-card .window::after {
+  content: "";
+  position: absolute;
+  background-color: rgb(108, 107, 107);
+  width: 10px;
+  height: 10px;
+  bottom: 2px;
+  right: 10px;
+  box-shadow:
+    2px 6px 0px -2px rgb(229, 229, 229),
+    inset 2px 0px rgb(203, 203, 204);
+}
+
+.truck-card .wheels {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: #bcbcbc;
+  border: 10px solid rgb(4, 4, 4);
+  bottom: 108px;
+  left: 90px;
+  box-shadow: 0px 0px 0px 4px;
+  animation: truck-rotation 0.3s linear infinite;
+}
+
+@keyframes truck-rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.truck-card .wheels::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background-color: rgb(67, 67, 67);
+  top: 10px;
+  left: 3px;
+  border-radius: 50%;
+  box-shadow:
+    14.5px 0px rgb(67, 67, 67),
+    7px -7px rgb(67, 67, 67),
+    7px 7px rgb(67, 67, 67),
+    7px 0px 0px 4px rgb(67, 67, 67);
+  animation: name duration timing-function delay iteration-count direction
+    fill-mode;
+}
+
+.truck-card .wheels2 {
+  left: 270px;
+}
+
+.truck-card .cargo-details {
+  position: absolute;
+  width: 185px;
+  height: 20px;
+  background-color: #e9e9e9;
+  left: 8px;
+  top: 5px;
+  box-shadow:
+    0px 23px #e9e9e9,
+    0px 46px #e9e9e9,
+    0px 69px #e9e9e9;
+}
+
+.truck-card .cargo-details::before {
+  position: absolute;
+  content: "";
+  width: 10px;
+  height: 4px;
+  background-color: red;
+  bottom: -72px;
+  box-shadow:
+    10px 0px white,
+    20px 0px red,
+    30px 0px white,
+    40px 0px red,
+    50px 0px white,
+    60px 0px red,
+    70px 0px white,
+    80px 0px red,
+    90px 0px white,
+    100px 0px red,
+    110px 0px white,
+    120px 0px red,
+    130px 0px white,
+    140px 0px red,
+    150px 0px white,
+    160px 0px red,
+    170px 0px white,
+    175px 0px red;
+}
+
+.truck-card .cargo-details::after {
+  position: absolute;
+  content: "";
+  width: 10px;
+  height: 6px;
+  background-color: rgb(135, 135, 135);
+  top: -6px;
+  left: -10px;
+  box-shadow:
+    195px 0px rgb(135, 135, 135),
+    0px 125px rgb(46, 46, 81);
+}
+
+.truck-card .door {
+  position: absolute;
+  width: 10px;
+  height: 4px;
+  background-color: black;
+  right: -31px;
+  bottom: 40px;
+  z-index: 2;
+}
+
+.truck-card .door::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  background-color: rgb(85, 84, 85);
+  left: -21px;
+  z-index: -1;
+  bottom: -30px;
+  box-shadow: inset 0px 4px rgb(163, 163, 163);
+}
+
+.truck-card .lights {
+  position: absolute;
+  width: 12px;
+  height: 20px;
+  background-color: rgb(255, 237, 191);
+  right: -90px;
+  bottom: 0px;
+  z-index: 1;
+  box-shadow: inset 0px -8px rgba(172, 2, 2, 0.719);
+  animation: truck-lighting1 1.5s infinite ease-in-out;
+}
+
+@keyframes truck-lighting1 {
+  0% {
+    background-color: rgb(255, 237, 191);
+    box-shadow: inset 0px -8px rgba(172, 2, 2, 0.719);
+  }
+
+  50% {
+    box-shadow: inset 0px -8px rgba(217, 83, 1, 0.719);
+  }
+}
+
+.truck-card .lights::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 15px;
+  background-color: rgb(207, 2, 2);
+  left: -280px;
+  bottom: 0px;
+  box-shadow: inset 0px 7px rgb(207, 2, 2);
+  animation: truck-lighting 1.5s infinite ease-in-out;
+}
+
+@keyframes truck-lighting {
+  0% {
+    box-shadow: inset 0px 9px rgb(207, 2, 2);
+  }
+
+  50% {
+    box-shadow: inset 0px 9px rgb(255, 0, 0);
+  }
+}
+
+.truck-card .lights::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 2px;
+  background-color: rgb(81, 81, 81);
+  top: -8px;
+  box-shadow:
+    0px -6px rgb(81, 81, 81),
+    0px -12px rgb(81, 81, 81);
+  right: 0px;
+}
+
+.truck-card .street {
+  height: 2px;
+  width: 70px;
+  background-color: black;
+  position: absolute;
+  bottom: 105px;
+  left: 0;
+  box-shadow:
+    90px 0,
+    180px 0,
+    270px 0,
+    360px 0;
+  animation: truck-motion 2s linear infinite;
+}
+
+.truck-card .street::before {
+  content: "";
+  height: 2px;
+  width: 70px;
+  background-color: black;
+  position: absolute;
+  bottom: 0;
+  left: 450px;
+  box-shadow:
+    90px 0,
+    180px 0,
+    270px 0,
+    360px 0;
+}
+
+.truck-card .street2 {
+  position: absolute;
+  height: 20px;
+  width: 100%;
+  background-color: #bcbcbc;
+}
+
+@keyframes truck-motion {
+  0% {
+    left: 0;
+  }
+  100% {
+    left: -450px;
+  }
+}
+
+.truck-card .post {
+  position: absolute;
+  width: 5px;
+  height: 180px;
+  background-color: black;
+  right: -15px;
+  top: 115px;
+  animation: truck-moving 2.9s infinite linear;
+  z-index: -2;
+}
+
+@keyframes truck-moving {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-650px);
+  }
+}
+
+.truck-card .post::before {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  content: "";
+  background-color: black;
+  top: -15px;
+  left: -7px;
+  clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+}
+
+.truck-card .post::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-bottom: 20px solid transparent;
+  border-left: 10px solid transparent;
+  border-left: 20px solid black;
+  transform: rotate(45deg);
+  top: -23px;
+  left: -7px;
+}
+
+.truck-card > div:last-child {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 344px;
+  overflow: hidden;
+}
+
+.truck-card > div:last-child .car-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: 400px;
+  height: 400px;
+  margin: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+  transform-origin: center;
+}
+
+.start-stop-card .container {
+  position: relative;
+  width: 100%;
+  height: 144px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-card > div:last-child {
+  position: relative;
+  height: 344px;
+  overflow: hidden;
+}
+
+.car-card > div:last-child > .container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 380px;
+  height: 380px;
+  margin: 0;
+  transform: scale(0.8) translateX(-50%);
+  transform-origin: top left;
+}
+
+@media (max-width: 640px) {
+  .truck-card > div:last-child {
+    height: 296px;
+  }
+
+  .truck-card > div:last-child .car-container {
+    transform: translate(-50%, -50%) scale(0.68);
+  }
+
+  .car-card > div:last-child {
+    height: 296px;
+  }
+
+  .car-card > div:last-child > .container {
+    transform: scale(0.68) translateX(-50%);
+  }
+}
+
+
+/* From Uiverse.io by nanda248 */ 
+/* Hide the default checkbox */
+.container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.container {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  font-size: 20px;
+  user-select: none;
+}
+
+/* Create a custom checkbox checkmark=outer-circle */
+.circle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 6em;
+  height: 6em;
+  border-radius: 50%;
+  border: 6px solid #838996;
+  background-color: #282828;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+}
+
+.circle span {
+  color: #e5e4e2;
+  font-size: small;
+}
+
+.circle .led {
+  width: 1em;
+  height: 0.2em;
+  background-color: #BBBBBB;
+  border-radius: 5px;
+  transition: 0.4s;
+}
+
+.engine-text {
+  margin-top: 0.75em;
+  font-weight: 500;
+}
+
+.start-text, .stop-text {
+  font-weight: 600;
+}
+
+/* When the checkbox is checked, add a blue background */
+.container input:checked ~ .circle .led {
+  background-color: #FDDA16;
+  box-shadow: #FDDA16 0px 1px 0px, #FDDA16 0px 0px 8px;
+}
+
+.container input:checked ~ .circle {
+  box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px,
+   rgba(14, 30, 37, 0.32) 0px 2px 16px 0px,
+   inset 3px 3px 8px 1px #485871,
+   inset -3px -3px 8px 1px #485871;
+}
+
+
+/* From Uiverse.io by yeisonordonez - https://uiverse.io/yeisonordonez/wonderful-squid-39
+   MIT License, Copyright (c) yeisonordonez (Yeison Ordoñez) */ 
+.car-card .container {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-card .car-container {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+}
+
+.car-card .car {
+  position: absolute;
+  width: 220px;
+  height: 110px;
+  background-color: #911717;
+  left: 30px;
+  top: 150px;
+  clip-path: polygon(6% 0%, 80% 0%, 100% 50%, 100% 100%, 0% 100%);
+}
+
+.car-card .car::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 45px;
+  background-color: #ba1c1c;
+  left: 0px;
+  top: 5px;
+  border-top: 4px solid #630909;
+  border-bottom: 2px solid #630909;
+}
+
+.car-card .car::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 110px;
+  background-color: #630909;
+  left: 140px;
+  top: 5px;
+  transform: rotate(3deg);
+  box-shadow:
+    -65px 5px #630909,
+    78px 5px #630909;
+}
+
+.car-card .front-part {
+  position: absolute;
+  width: 100px;
+  height: 55px;
+  background-color: #911717;
+  right: 30px;
+  top: 205px;
+  clip-path: polygon(0% 0%, 100% 20%, 100% 100%, 0% 100%);
+}
+
+.car-card .front-part2 {
+  position: absolute;
+  width: 100px;
+  height: 10px;
+  background-color: rgb(154, 11, 11);
+  right: 30px;
+  transform: rotate(6.3deg);
+  top: 212px;
+  border-bottom: 2px solid #630909;
+}
+.car-card .front-part2::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 8px;
+  background-color: rgba(251, 243, 205, 0.686);
+  right: 22px;
+  top: -4px;
+  box-shadow: inset 0px -3px #000000c9;
+}
+
+.car-card .front-part2::before {
+  content: "";
+  position: absolute;
+  width: 95px;
+  height: 5px;
+  background-color: #d41111;
+  top: -5px;
+  border-radius: 50% 50% 0% 0%;
+}
+
+.car-card .front-part3 {
+  position: absolute;
+  background-color: #3d090965;
+  width: 320px;
+  height: 30px;
+  bottom: 120px;
+  left: 30px;
+  box-shadow: inset 0px 12px rgba(252, 72, 72, 0.147);
+}
+
+.car-card .front-part3::before {
+  content: "";
+  position: absolute;
+  background-color: #f984843b;
+  width: 220px;
+  height: 8px;
+  bottom: 46px;
+  left: 0px;
+}
+
+.car-card .bottom-part {
+  position: absolute;
+  width: 320px;
+  height: 20px;
+  background-color: #630909;
+  left: 30px;
+  top: 260px;
+}
+
+.car-card .bottom-part::before {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 25px;
+  background-color: #864343;
+  left: -8px;
+  top: -5px;
+  border-radius: 5px 0px 0px 10px;
+  box-shadow:
+    inset -5px -8px rgba(0, 0, 0, 0.409),
+    inset -5px 3px rgba(255, 255, 255, 0.324);
+}
+
+.car-card .wheel-container {
+  position: absolute;
+  width: 100px;
+  height: 46px;
+  background-color: black;
+  left: 40px;
+  top: 234px;
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  box-shadow: 100px 0px;
+}
+
+.car-card .wheel-container2 {
+  left: 235px;
+}
+
+.car-card .wheel-back {
+  position: absolute;
+  background-color: rgb(33, 9, 9);
+  width: 30px;
+  height: 70px;
+  left: 6px;
+  top: 175px;
+  border-radius: 8px;
+  transform: rotate(4deg);
+  box-shadow:
+    inset 6px -1px 0px -2px rgb(101, 101, 101),
+    inset 0px 5px rgb(96, 96, 96),
+    inset 0px 30px 0px -4px #2b2b2b;
+}
+
+.car-card .wheel-break {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgb(183, 189, 211);
+  bottom: 25px;
+  left: 25px;
+}
+
+.car-card .wheel-break::after {
+  content: "";
+  position: absolute;
+  background-color: rgb(183, 0, 0);
+  width: 8px;
+  height: 15px;
+  right: -1px;
+  top: 8px;
+  border-radius: 0% 100% 100% 0% / 0% 50% 50% 0%;
+}
+
+.car-card .wheel-break::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: rgb(0, 0, 0);
+  top: 3.5px;
+  left: 3.5px;
+  border: 4px solid rgb(90, 100, 134);
+}
+
+.car-card .wheel-break2 {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgb(183, 189, 211);
+  bottom: 25px;
+  left: 25px;
+}
+
+.car-card .wheel-break2::after {
+  content: "";
+  position: absolute;
+  background-color: rgb(183, 0, 0);
+  width: 10px;
+  height: 25px;
+  left: -2px;
+  top: 3px;
+  border-radius: 100% 0% 0% 100% / 50% 0% 0% 50%;
+}
+
+.car-card .wheel-break2::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: rgb(0, 0, 0);
+  top: 3.5px;
+  left: 3.5px;
+  border: 4px solid rgb(90, 100, 134);
+}
+
+.car-card .window {
+  width: 55px;
+  height: 40px;
+  position: absolute;
+  background-color: black;
+  top: 160px;
+  left: 45px;
+  transform: skew(-5deg);
+  border-radius: 6px;
+  box-shadow: inset 0px 0px 0px 2px rgb(61, 61, 61);
+}
+
+.car-card .window::before {
+  content: "";
+  width: 48px;
+  height: 40px;
+  position: absolute;
+  background-color: black;
+  top: 0px;
+  left: 72px;
+  border-radius: 6px;
+  box-shadow: inset 0px 0px 0px 2px rgb(61, 61, 61);
+}
+
+.car-card .window::after {
+  content: "";
+  width: 30px;
+  height: 40px;
+  position: absolute;
+  background-color: black;
+  top: 0px;
+  left: 132px;
+  border-radius: 6px 6px 0px 6px;
+  box-shadow:
+    inset 2px 0px rgb(61, 61, 61),
+    inset 0px 2px rgb(61, 61, 61);
+}
+
+.car-card .window2 {
+  width: 53px;
+  height: 20px;
+  position: absolute;
+  background-color: black;
+  top: 180px;
+  left: 180px;
+  border-radius: 0% 100% 10% 0% / 0% 80% 10% 4%;
+  box-shadow: inset 0px -2px rgb(61, 61, 61);
+}
+
+.car-card .window2::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 42px;
+  background-color: black;
+  top: -18px;
+  right: 11px;
+  transform: rotate(-37deg);
+  border-radius: 0% 10% 0% 100%;
+  box-shadow: inset -2px 0px rgb(61, 61, 61);
+}
+
+.car-card .window2::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 36px;
+  background-color: rgb(60, 60, 61);
+  top: -18px;
+  right: 25px;
+  transform: skew(37deg);
+  box-shadow:
+    -60px 0px rgb(60, 60, 61),
+    -130px 0px rgb(60, 60, 61);
+}
+
+.car-card .window3 {
+  width: 4px;
+  height: 25px;
+  position: absolute;
+  background-color: #bbbcbc52;
+  top: 173px;
+  left: 189px;
+  transform: skew(38deg);
+  box-shadow:
+    -60px 0px #bbbcbc52,
+    -129px -1px #bbbcbc52;
+}
+
+.car-card .window3::before {
+  content: "";
+  width: 3px;
+  height: 55px;
+  position: absolute;
+  background-color: black;
+  top: -22px;
+  left: 42px;
+}
+
+.car-card .details {
+  position: absolute;
+  width: 60px;
+  height: 4px;
+  background-color: black;
+  top: 220px;
+  left: 40px;
+  box-shadow: 150px 0px;
+}
+
+.car-card .details::before {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 4px;
+  background-color: black;
+  top: 0px;
+  right: -70px;
+  box-shadow:
+    15px 45px 0px 0px #6f6f6f,
+    70px 45px 0px 0px #6f6f6f,
+    50px 45px 0px 0px #6f6f6f,
+    20px 50px 0px 1px #3b3b3b,
+    66px 50px 0px 1px #3b3b3b,
+    20px 50px 0px 5px,
+    66px 50px 0px 5px;
+}
+
+.car-card .details::after {
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 4px;
+  background-color: black;
+  right: -230px;
+  transform: rotate(5deg);
+  bottom: -3px;
+}
+
+.car-card .details2 {
+  position: absolute;
+  width: 60px;
+  height: 8px;
+  background-color: #c42525;
+  top: 228px;
+  left: 60px;
+  box-shadow: 195px 2px #c42525;
+  border-radius: 17% 18% 26% 26% / 100% 100% 0% 0%;
+}
+
+.car-card .details2::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 54px;
+  background-color: #c42525;
+  transform: rotate(24deg);
+  left: -8.7px;
+  box-shadow: 178.1px -79px #c42525;
+}
+
+.car-card .details2::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 54px;
+  background-color: #9c1717;
+  transform: rotate(-24deg);
+  left: 65px;
+  box-shadow: 178.1px 79px #9c1717;
+}
+
+.car-card .details4 {
+  position: absolute;
+  width: 50px;
+  height: 3px;
+  background-color: #f75f5f8c;
+  top: 233px;
+  left: 64px;
+  box-shadow: 195px 2px #f75f5f8c;
+  border-radius: 17% 18% 26% 26% / 100% 100% 0% 0%;
+}
+
+.car-card .details4::before {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 50px;
+  background-color: #f75f5f8c;
+  transform: rotate(24deg);
+  left: -11px;
+  top: -2px;
+  box-shadow: 178.1px -77px 0px -0.5px #f75f5f8c;
+}
+
+.car-card .details4::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 50px;
+  background-color: #f75f5f8c;
+  transform: rotate(-24deg);
+  left: 60px;
+  top: -2px;
+  box-shadow: 177px 81px #f75f5f8c;
+}
+
+.car-card .details3 {
+  position: absolute;
+  width: 20px;
+  height: 15px;
+  background-color: black;
+  bottom: 175px;
+  right: 146px;
+  box-shadow:
+    inset 0px 2px #424141,
+    inset -2px 0px #1d1515,
+    inset 0px 10px rgb(37, 37, 37);
+  border-radius: 4px 4px 0px 4px;
+}
+
+.car-card .details3::before {
+  position: absolute;
+  content: "";
+  width: 10px;
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.858);
+  left: -41px;
+  top: 30px;
+  box-shadow: -67px 0px;
+}
+
+.car-card .details3::after {
+  position: absolute;
+  content: "";
+  width: 2px;
+  height: 2px;
+  background-color: rgba(179, 178, 178, 0.858);
+  left: -41px;
+  top: 30px;
+  box-shadow: -67px 0px rgb(167, 167, 167);
+}
+
+.car-card .bumper {
+  position: absolute;
+  width: 20px;
+  height: 35px;
+  background-color: black;
+  bottom: 100px;
+  right: 23px;
+  border-radius: 0% 20% 20% 0%;
+  box-shadow: inset -4px 0px rgb(79, 79, 79);
+}
+
+.car-card .bumper::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 3px;
+  background-color: rgb(105, 105, 105);
+  box-shadow: 0px 14px 0px -0.3px rgba(251, 251, 251, 0.315);
+}
+
+.car-card .bumper::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 25px;
+  background-color: rgb(69, 69, 69);
+  rotate: 8deg;
+  top: 3px;
+  left: -2px;
+}
+
+.car-card .bumper2 {
+  position: absolute;
+  width: 25px;
+  height: 5px;
+  background-color: rgb(39, 39, 39);
+  bottom: 101px;
+  right: 23px;
+  rotate: 5deg;
+}
+
+.car-card .bumper2::before {
+  content: "";
+  position: absolute;
+}
+
+.car-card .details5 {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background-color: rgb(187, 187, 187);
+  bottom: 107px;
+  left: 138px;
+}
+
+.car-card .details5::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.096);
+  top: -80px;
+  left: -125px;
+  transform: rotate(5deg);
+  box-shadow:
+    inset 0px -3px rgba(255, 255, 255, 0.24),
+    0px 40px 0px 1px black;
+}
+
+.car-card .details5::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 1px;
+  background-color: rgb(0, 0, 0);
+  top: -120px;
+  left: -98px;
+  box-shadow: 0px -2px 0px 1px;
+}
+
+.car-card .wheel-logo {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 1px 4px 1px;
+  border-color: transparent transparent white transparent;
+  z-index: 1;
+  transform: scale(1);
+}
+
+.car-card .wheel-logo::before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 1px 4px 1px;
+  border-color: transparent transparent white transparent;
+  transform: rotate(-65deg);
+  right: 1px;
+}
+
+.car-card .wheel-logo::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 1px 4px 1px;
+  border-color: transparent transparent white transparent;
+  transform: rotate(65deg);
+  left: 1px;
+}
+
+.car-card .head-lights {
+  position: absolute;
+  width: 16px;
+  height: 20px;
+  background-color: rgb(212, 207, 166);
+  left: 334px;
+  bottom: 140px;
+  box-shadow:
+    inset 3px 0px #840f0f,
+    inset -5px 0px #9a4e4e,
+    inset -5px 0px #ad2121;
+}
+
+.car-card .head-lights::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 15px;
+  background-color: #840f0f;
+  left: 11px;
+  bottom: 0px;
+}
+
+.car-card .head-lights::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #840f0f86;
+  left: 3px;
+  bottom: 0px;
+  box-shadow: -1px -13px 0px -1px rgba(254, 254, 235, 0.568);
+}
+
+.car-card .tail-lights {
+  position: absolute;
+  width: 4px;
+  height: 10px;
+  background-color: rgb(252, 3, 3);
+  right: 348px;
+  bottom: 125px;
+  box-shadow: inset -2px 0px rgb(214, 0, 0);
+}
+
+.car-card .tail-lights::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 16px;
+  background-color: rgba(255, 0, 0, 0.288);
+  left: -4px;
+}
+
+.car-card .extra-lighting-details {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.712);
+  height: 1.5px;
+  width: 50px;
+  bottom: 145px;
+  left: 65px;
+  box-shadow: 195px 2px rgba(255, 255, 255, 0.712);
+}
+
+.car-card .extra-lighting-details::before {
+  content: "";
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.288);
+  height: 2px;
+  width: 115px;
+  top: 10px;
+  left: 65px;
+  box-shadow: -30px -35px 0px 1px rgba(255, 255, 255, 0.205);
+}
+
+.car-card .extra-lighting-details::after {
+  content: "";
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.568);
+  height: 2px;
+  width: 80px;
+  top: -22px;
+  left: 190px;
+  rotate: 8deg;
+  box-shadow: 0px -3px rgba(0, 0, 0, 0.349);
+}
+
+.car-card .extra-lighting-details2 {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.226);
+  height: 12px;
+  width: 10px;
+  bottom: 165px;
+  left: 220px;
+  rotate: 15deg;
+}
+
+.car-card .extra-lighting-details2::before {
+  content: "";
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.308);
+  height: 8px;
+  width: 10px;
+  bottom: 5px;
+  left: 0px;
+  rotate: -15deg;
+}
+
+.car-card .extra-lighting-details3 {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.089);
+  height: 45px;
+  width: 5px;
+  bottom: 175px;
+  left: 100px;
+  rotate: 5deg;
+  box-shadow:
+    10px 0px rgba(255, 255, 255, 0.144),
+    65px -5px rgba(255, 255, 255, 0.144);
+}
+
+.car-card .extra-lighting-details3::before {
+  content: "";
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.418);
+  height: 1px;
+  width: 25px;
+  bottom: -33px;
+  left: 240px;
+  rotate: -5deg;
+  box-shadow: 1px -12px rgba(255, 255, 255, 0.541);
+}
+
+.car-card .street {
+  position: absolute;
+  width: 600px;
+  height: 450px;
+  bottom: 0px;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.car-card .line {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background-color: black;
+  bottom: 62px;
+}
+
+.car-card .obstacles {
+  position: absolute;
+  width: 20px;
+  height: 15px;
+  background-color: black;
+  border-radius: 40% 40% 0% 0%;
+  bottom: 60px;
+  left: 110%;
+}
+
+/*wheel*/
+.car-card .wheel-ring {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  left: 10px;
+  top: 10px;
+  border: 6px solid rgb(34, 34, 34);
+  box-shadow:
+    0px 0px 0px 4px rgb(63, 63, 63),
+    inset 0px 0px 0px 2px rgb(0, 0, 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.car-card .wheel-ring2 {
+  left: 10px;
+  top: 10px;
+}
+
+.car-card .container-wheel2 {
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  bottom: 60px;
+  left: 245px;
+}
+
+.car-card .container-wheel1 {
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  bottom: 60px;
+  left: 50px;
+}
+
+.car-card .wheel-center {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgb(255, 255, 255);
+  box-shadow:
+    inset 0px 0px 0px 5px,
+    inset 0px 0px 0px 6px rgb(191, 191, 191),
+    inset 0px 0px 0px 12px black;
+}
+
+.car-card .wheel-center2 {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  z-index: 1;
+  border: 1px solid white;
+}
+
+.car-card .wheel-ring-stick {
+  position: absolute;
+  width: 4px;
+  height: 18px;
+  background-color: black;
+  top: 32px;
+  left: 19px;
+  transform: rotate(15deg);
+}
+
+.car-card .wheel-ring-stick::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 18px;
+  background-color: black;
+  top: -2px;
+  left: 8px;
+  transform: rotate(-20deg);
+}
+
+.car-card .wheel-ring-stick2 {
+  transform: rotate(82deg);
+  left: 8px;
+  top: 16px;
+}
+
+.car-card .wheel-ring-stick3 {
+  left: 34px;
+  top: 25px;
+  transform: rotate(-55deg);
+}
+
+.car-card .wheel-ring-stick4 {
+  top: 2px;
+  left: 17px;
+  transform: rotate(155deg);
+}
+
+.car-card .wheel-ring-stick5 {
+  top: 7px;
+  left: 36px;
+  transform: rotate(225deg);
+}
+
+/*end of wheel*/
+
+/*----AMIMATION-----*/
+
+/*wheel*/
+@keyframes car-spinning {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.car-card .wheel-ring1 {
+  animation: car-spinning 1s linear infinite;
+}
+
+.car-card .wheel-ring2 {
+  animation: car-spinning 1s linear infinite;
+}
+
+.car-card .container-wheel1 {
+  animation: car-bounce1 3s infinite;
+}
+
+.car-card .container-wheel2 {
+  animation: car-bounce2 3s infinite;
+}
+
+@keyframes car-bounce1 {
+  0%,
+  50% {
+    transform: translateY(0px);
+  }
+  52% {
+    transform: translateY(-5px);
+  }
+  65% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes car-bounce2 {
+  0%,
+  28% {
+    transform: translateY(0px);
+  }
+  30% {
+    transform: translateY(-5px);
+  }
+  45% {
+    transform: translateY(0px);
+  }
+}
+/*wheel-end*/
+
+/*car-body*/
+.car-card .car-container {
+  animation: car-lift 3s infinite cubic-bezier(0.96, 0.5, 0.27, 0.55);
+  transform-origin: center;
+}
+
+@keyframes car-lift {
+  0%,
+  30% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  32% {
+    transform: rotate(-1.5deg) translateY(-2px);
+  }
+  48%,
+  50% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  56.5% {
+    transform: rotate(1deg) translateY(-1px);
+  }
+  68% {
+    transform: rotate(0deg) translateY(0px);
+  }
+}
+
+/*obstacle*/
+
+.car-card .obstacles {
+  animation: car-displacement 3s linear infinite;
+}
+
+@keyframes car-displacement {
+  0% {
+    left: 110%;
+  }
+  100% {
+    left: -40%;
+  }
+}
+
+
+/* ==========================================================================
+   COMPONENTE: SPORT SHIFTER TOGGLE (PALANCA DE CAMBIOS DEPORTIVA)
+   ========================================================================== */
+.sport-shifter-wrapper {
+    --shifter-width: 112px;
+    --shifter-height: 224px;
+    --knob-size: 62px;
+    --travel-distance: 108px;
+    --sport-red: #ff2a2a;
+    --eco-blue: #00d2ff;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Ocultar el checkbox nativo manteniendo accesibilidad */
+.sport-shifter-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Placa metálica estilo Ferrari (Aluminio cepillado con patrón de fibra de carbono) */
+.shifter-gate-plate {
+    position: relative;
+    width: var(--shifter-width);
+    height: var(--shifter-height);
+    border-radius: 26px;
+    background: 
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.14) 0%, transparent 60%),
+        repeating-linear-gradient(45deg, #1b1d21 0px, #1b1d21 2px, #24272c 2px, #24272c 4px);
+    box-shadow: 
+        0 22px 45px rgba(0, 0, 0, 0.85),
+        0 0 0 2px #3c4048,
+        inset 0 2px 3px rgba(255, 255, 255, 0.28),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    transition: box-shadow 0.35s ease, transform 0.15s ease;
+}
+
+.shifter-gate-plate:active {
+    transform: scale(0.985);
+}
+
+/* Brillo dinámico en la placa según el estado */
+.sport-shifter-input:checked + .shifter-gate-plate {
+    box-shadow: 
+        0 22px 50px rgba(255, 42, 42, 0.22),
+        0 0 0 2px #6b2222,
+        inset 0 2px 4px rgba(255, 100, 100, 0.35),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Tornillos industriales Allen en las 4 esquinas */
+.gate-bolt {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #a1a8b3, #3c4149 75%, #1c1e22);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+/* Ranura hexagonal del tornillo */
+.gate-bolt::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: #141619;
+    transform: translate(-50%, -50%) rotate(30deg);
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.bolt-tl { top: 12px; left: 12px; }
+.bolt-tr { top: 12px; right: 12px; }
+.bolt-bl { bottom: 12px; left: 12px; }
+.bolt-br { bottom: 12px; right: 12px; }
+
+/* Indicadores iluminados de marcha (1 / R o SPORT / ECO) */
+.gear-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    z-index: 2;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-transform: uppercase;
+}
+
+.gear-top {
+    color: #4b525e;
+    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.8);
+}
+
+.gear-bottom {
+    color: var(--eco-blue);
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.75), 0 0 20px rgba(0, 210, 255, 0.4);
+}
+
+/* Cambio de iluminación de marcha al activar (SPORT / 1) */
+.sport-shifter-input:checked + .shifter-gate-plate .gear-top {
+    color: var(--sport-red);
+    text-shadow: 0 0 12px rgba(255, 42, 42, 0.9), 0 0 24px rgba(255, 42, 42, 0.5);
+    transform: scale(1.08);
+}
+
+.sport-shifter-input:checked + .shifter-gate-plate .gear-bottom {
+    color: #4b525e;
+    text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.8);
+    transform: scale(0.95);
+}
+
+/* Rejilla metálica central con muesca secuencial/en H */
+.shifter-slot-track {
+    position: relative;
+    width: 24px;
+    height: 136px;
+    border-radius: 12px;
+    background: #090a0c;
+    box-shadow: 
+        inset 0 4px 10px rgba(0, 0, 0, 1),
+        0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 0 2px #474d57;
+    display: flex;
+    justify-content: center;
+}
+
+/* Borde metálico cromado interior de la rejilla */
+.shifter-slot-track::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 15px;
+    border: 2px solid transparent;
+    background: linear-gradient(180deg, #9ca3af, #374151, #9ca3af) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* Muesca mecánica intermedia (detent) en el centro del carril */
+.shifter-detent {
+    position: absolute;
+    top: 50%;
+    left: -4px;
+    right: -4px;
+    height: 12px;
+    transform: translateY(-50%);
+    background: #090a0c;
+    border-top: 1px solid #525866;
+    border-bottom: 1px solid #525866;
+    z-index: 1;
+}
+
+/* Eje metálico cromado que conecta el carril con el pomo */
+.shifter-shaft {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    width: 12px;
+    height: 24px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #525866 0%, #f3f4f6 38%, #9ca3af 65%, #374151 100%);
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.8);
+    transition: transform 0.42s cubic-bezier(0.34, 1.48, 0.64, 1);
+    z-index: 3;
+}
+
+/* Pomo de cambios deportivo (Aluminio cepillado + anillo con costura roja) */
+.shifter-knob {
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    width: var(--knob-size);
+    height: var(--knob-size);
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: 
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.15) 22%, transparent 55%),
+        conic-gradient(from 45deg, #2b2f36, #6b7280, #1f2228, #8e96a4, #2b2f36);
+    box-shadow: 
+        0 14px 24px rgba(0, 0, 0, 0.85),
+        0 4px 8px rgba(0, 0, 0, 0.6),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.85),
+        inset 0 2px 3px rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.35s ease;
+}
+
+/* Anillo interior del pomo con costura deportiva roja */
+.shifter-knob::before {
+    content: '';
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #23262d, #0f1013);
+    border: 2px dashed #ef4444;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.7);
+}
+
+/* Emblema central del pomo (Diagrama en H / Rayo deportivo) */
+.shifter-knob::after {
+    content: '1-R';
+    position: absolute;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    color: #d1d5db;
+    letter-spacing: 0.05em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Animación de desplazamiento al engranar marcha superior (SPORT) */
+.sport-shifter-input:checked + .shifter-gate-plate .shifter-shaft {
+    transform: translateX(-50%) translateY(calc(var(--travel-distance) * -1));
+}
+
+.sport-shifter-input:checked + .shifter-gate-plate .shifter-knob {
+    box-shadow: 
+        0 18px 28px rgba(0, 0, 0, 0.9),
+        0 0 18px rgba(255, 42, 42, 0.45),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.85),
+        inset 0 2px 4px rgba(255, 180, 180, 0.75);
+}
+
+.sport-shifter-input:checked + .shifter-gate-plate .shifter-knob::after {
+    color: #ff4d4d;
+    text-shadow: 0 0 8px rgba(255, 42, 42, 0.9);
+}
+
+/* Enfoque accesible con teclado */
+.sport-shifter-input:focus-visible + .shifter-gate-plate {
+    outline: 2px solid #ef4444;
+    outline-offset: 6px;
+}
