@@ -19,6 +19,7 @@ import { VideosComponent } from './pages/ui-elements/videos/videos.component';
 import { SignInComponent } from './pages/auth-pages/sign-in/sign-in.component';
 import { SignUpComponent } from './pages/auth-pages/sign-up/sign-up.component';
 import { CalendarComponent } from './pages/calendar/calendar.component';
+import { Ariketa3 } from './pages/dashboard/ariketa3/ariketa3-component';
 
 export const routes: Routes = [
   {
@@ -36,6 +37,11 @@ export const routes: Routes = [
         path:'ariketa2',
         component:Ariketa2,
         title:'Angular Ariketa2 | TailAdmin - Angular Admin Dashboard Template'
+      },
+      {
+        path: 'ariketa3',
+        component:Ariketa3,
+        title: 'Arketa3'
       },
       {
         path:'profile',

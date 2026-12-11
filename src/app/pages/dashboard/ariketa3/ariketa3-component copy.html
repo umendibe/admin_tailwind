@@ -1,0 +1,248 @@
+<section class="relative mx-auto -mt-14 max-w-6xl px-4 sm:px-6"
+  aria-labelledby="iragazkiak-titulua">
+  <h2 id="iragazkiak-titulua" class="sr-only">Kotxeak bilatzeko iragazkiak</h2>
+  <form
+    class="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-teal-950/5 sm:p-6">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <label for="bilaketa"
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Bilatu</label>
+        <div class="relative mt-1.5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8"
+            class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input id="bilaketa" type="search" placeholder="Marka edo modeloa"
+            class="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20">
+        </div>
+      </div>
+
+      <div>
+        <label for="marka"
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Marka</label>
+        <select id="marka"
+          class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20">
+          <option>Marka guztiak</option>
+          <option>Seat</option>
+          <option>Toyota</option>
+          <option>Tesla</option>
+          <option>Volkswagen</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="erregai"
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Erregai</label>
+        <select id="erregai"
+          class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20">
+          <option>Erregai guztiak</option>
+          <option>Gasolina</option>
+          <option>Diesel</option>
+          <option>Hibridoa</option>
+          <option>Elektrikoa</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="prezioa"
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Gehieneko
+          prezioa</label>
+        <div class="relative mt-1.5">
+          <input id="prezioa" type="number" inputmode="numeric" min="0"
+            step="500" placeholder="25.000"
+            class="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-3 pr-8 text-sm tabular-nums outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20">
+          <span
+            class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">€</span>
+        </div>
+      </div>
+
+      <div>
+        <label for="ordena"
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Ordenatu</label>
+        <select id="ordena"
+          class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20">
+          <option>Garestienak lehen</option>
+          <option>Merkeenak lehen</option>
+          <option>Berrienak lehen</option>
+          <option>Km gutxien</option>
+        </select>
+      </div>
+    </div>
+
+    <div
+      class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p class="hidden text-xs text-slate-400 sm:block">Prezioak BEZ barne · 128
+        ibilgailu egiaztatu</p>
+      <div class="flex flex-col-reverse gap-2 sm:flex-row">
+        <button type="reset"
+          class="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">Garbitu</button>
+        <button type="submit"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" class="size-4" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          Bilatu
+        </button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6"
+  aria-labelledby="emaitzak-titulua">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <p
+        class="text-[11px] font-bold uppercase tracking-[0.18em] text-teal-700">Aukeratuta</p>
+      <h2 id="emaitzak-titulua"
+        class="mt-1.5 text-2xl font-black tracking-tight">Azken emanaldiak</h2>
+    </div>
+    <p class="text-sm text-slate-500"><strong
+        class="text-slate-900">128</strong> emaitza · eguneratuta gaur</p>
+  </div>
+
+  <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+    <article
+      class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div
+        class="relative aspect-[16/10] overflow-hidden bg-linear-to-br from-teal-100 via-slate-100 to-slate-200">
+        <span
+          class="absolute left-4 top-4 z-10 rounded-full bg-amber-300 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-950">Aukera
+          ona</span>
+        <svg viewBox="0 0 240 100" fill="currentColor"
+          class="absolute inset-x-6 bottom-3 text-teal-900/50 transition duration-500 group-hover:scale-105"
+          aria-hidden="true">
+          <path
+            d="M27 62c2-12 9-20 21-22l64-6c13-1 25 5 35 19l28 5c9 2 14 7 14 15v8h-24c-2-11-11-19-22-19s-20 8-22 19H79c-2-11-11-19-22-19s-20 8-22 19H15c-9 0-14-5-14-12 0-4 3-7 12-9l14-2z" />
+          <circle cx="57" cy="81" r="11" fill="#0f172a" />
+          <circle cx="57" cy="81" r="4" fill="#e2e8f0" />
+          <circle cx="167" cy="81" r="11" fill="#0f172a" />
+          <circle cx="167" cy="81" r="4" fill="#e2e8f0" />
+        </svg>
+      </div>
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-black tracking-tight">Seat Leon</h3>
+            <p class="text-xs font-medium text-slate-400">1.5 TSI · 2021</p>
+          </div>
+          <p class="text-xl font-black tracking-tight tabular-nums">16.900 <span
+              class="text-sm text-slate-400">€</span></p>
+        </div>
+        <div
+          class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-600">
+          <span class="rounded-full bg-slate-100 px-2.5 py-1">48.000 km</span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1">Gasolina</span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1">110 CV</span>
+        </div>
+        <div
+          class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5">
+          <span class="text-xs text-slate-400">Bilbo</span>
+          <a href="#"
+            class="text-xs font-bold text-teal-700 transition hover:text-teal-900">Xehetasunak
+            →</a>
+        </div>
+      </div>
+    </article>
+
+    <article
+      class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div
+        class="relative aspect-[16/10] overflow-hidden bg-linear-to-br from-emerald-100 via-slate-100 to-slate-200">
+        <span
+          class="absolute left-4 top-4 z-10 rounded-full bg-emerald-300 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-950">Erregai
+          gutxi</span>
+        <svg viewBox="0 0 240 100" fill="currentColor"
+          class="absolute inset-x-6 bottom-3 text-emerald-900/45 transition duration-500 group-hover:scale-105"
+          aria-hidden="true">
+          <path
+            d="M27 62c2-12 9-20 21-22l64-6c13-1 25 5 35 19l28 5c9 2 14 7 14 15v8h-24c-2-11-11-19-22-19s-20 8-22 19H79c-2-11-11-19-22-19s-20 8-22 19H15c-9 0-14-5-14-12 0-4 3-7 12-9l14-2z" />
+          <circle cx="57" cy="81" r="11" fill="#0f172a" />
+          <circle cx="57" cy="81" r="4" fill="#e2e8f0" />
+          <circle cx="167" cy="81" r="11" fill="#0f172a" />
+          <circle cx="167" cy="81" r="4" fill="#e2e8f0" />
+        </svg>
+      </div>
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-black tracking-tight">Toyota Corolla</h3>
+            <p class="text-xs font-medium text-slate-400">1.8 Hybrid · 2020</p>
+          </div>
+          <p class="text-xl font-black tracking-tight tabular-nums">18.400 <span
+              class="text-sm text-slate-400">€</span></p>
+        </div>
+        <div
+          class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-600">
+          <span class="rounded-full bg-slate-100 px-2.5 py-1">62.000 km</span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1">Hibridoa</span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1">140 CV</span>
+        </div>
+        <div
+          class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5">
+          <span class="text-xs text-slate-400">Donostia</span>
+          <a href="#"
+            class="text-xs font-bold text-teal-700 transition hover:text-teal-900">Xehetasunak
+            →</a>
+        </div>
+      </div>
+    </article>
+
+    <article
+      class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div
+        class="relative aspect-[16/10] overflow-hidden bg-linear-to-br from-sky-100 via-slate-100 to-slate-200">
+        <span
+          class="absolute left-4 top-4 z-10 rounded-full bg-sky-300 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-sky-950">Elektrikoa</span>
+        <svg viewBox="0 0 240 100" fill="currentColor"
+          class="absolute inset-x-6 bottom-3 text-sky-900/45 transition duration-500 group-hover:scale-105"
+          aria-hidden="true">
+          <path
+            d="M27 62c2-12 9-20 21-22l64-6c13-1 25 5 35 19l28 5c9 2 14 7 14 15v8h-24c-2-11-11-19-22-19s-20 8-22 19H79c-2-11-11-19-22-19s-20 8-22 19H15c-9 0-14-5-14-12 0-4 3-7 12-9l14-2z" />
+          <circle cx="57" cy="81" r="11" fill="#0f172a" />
+          <circle cx="57" cy="81" r="4" fill="#e2e8f0" />
+          <circle cx="167" cy="81" r="11" fill="#0f172a" />
+          <circle cx="167" cy="81" r="4" fill="#e2e8f0" />
+        </svg>
+      </div>
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-black tracking-tight">Tesla Model 3</h3>
+            <p class="text-xs font-medium text-slate-400">RWD · 2022</p>
+          </div>
+          <p class="text-xl font-black tracking-tight tabular-nums">32.900 <span
+              class="text-sm text-slate-400">€</span></p>
+        </div>
+        <div
+          class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-600">
+          <span class="rounded-full bg-slate-100 px-2.5 py-1">34.000 km</span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1">Elektrikoa</span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1">283 CV</span>
+        </div>
+        <div
+          class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5">
+          <span class="text-xs text-slate-400">Gasteiz</span>
+          <a href="#"
+            class="text-xs font-bold text-teal-700 transition hover:text-teal-900">Xehetasunak
+            →</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="mt-8 flex justify-center">
+    <button type="button"
+      class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">
+      Erakutsi 125 emaitza gehiago
+      <span aria-hidden="true">↓</span>
+    </button>
+  </div>
+</section>

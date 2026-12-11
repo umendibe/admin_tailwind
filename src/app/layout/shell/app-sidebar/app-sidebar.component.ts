@@ -35,6 +35,7 @@ export class AppSidebarComponent {
       subItems: [
         { name: "1. Ariketa", path: "/" },
         { name: "2. Ariketa", path: "/ariketa2" },
+        { name: "3. Ariketa", path: "/ariketa3" },
       ],
     },
     // {
